@@ -1,10 +1,10 @@
 # Benchmark MVP: 10-task Track S
 
-This directory contains the formal leakage-fixed benchmark run.
+This directory contains the frozen Track S run. See the [input audit](../../docs/evaluation.md#leakage-audit) for two remaining shortcut risks.
 
 ## Contents
 
-- `cases.jsonl`: ten frozen cases with private gold labels and provenance;
+- `cases.jsonl`: ten frozen cases with provenance and gold labels withheld from the model;
 - `inputs.jsonl`: model-visible records with opaque IDs and no title, DOI, URL, screening summary, or label;
 - `model_outputs.jsonl`: the formal `gpt-6-luna` output;
 - `score.json`: deterministic verifier output;

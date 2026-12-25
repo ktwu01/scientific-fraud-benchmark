@@ -2,7 +2,7 @@
 
 ## Current status
 
-The leakage-fixed 10-task MVP is complete and reproducible. It contains five `positive_screened` papers and five `negative_control` papers, a frozen gold file, model-visible inputs, one formal `gpt-6-luna` run, a deterministic verifier, and a leaderboard score.
+The ten Track S tasks cover five `positive_screened` papers and five `negative_control` papers. The repository includes the frozen inputs and gold labels, one `gpt-6-luna` run, a deterministic verifier and its score.
 
 The benchmark measures **screening-signal classification**. It does not measure confirmed scientific fraud, author intent, or general fraud-detection ability.
 
@@ -24,9 +24,20 @@ The Nature-style four-panel diagnostic figure shows the main failure mode: all a
 
 ## Leakage controls
 
-Model-visible inputs use opaque deterministic task IDs and a fixed shuffled order. Every task has a non-empty abstract. Inputs omit title, DOI, paper URL, Blacklight URLs, screening summaries, and gold labels. The frozen controls and provenance are recorded in `data/benchmark10/source_manifest.json`.
+Model-visible inputs use opaque deterministic task IDs and a fixed shuffled order. Every task has a non-empty abstract. Inputs omit title, DOI, paper URL, Blacklight URLs, screening summaries, and gold labels. The selected controls are in `data/benchmark10/cases.jsonl`. The manifest records the shuffle seed.
+
+Two [shortcut checks](docs/evaluation.md#leakage-audit) on these ten records flag residual risks. Replaying the builder's shuffle requires the original row positions. Journal capitalization is visible in individual prompts. Neither check establishes how the model made its predictions.
 
 ## Reproduce
+
+Audit the committed inputs offline with the Python standard library.
+
+```bash
+python src/audit_benchmark10.py
+python -m unittest discover -s tests -p 'test_audit_benchmark10.py'
+```
+
+To run a new experiment, use a separate checkout. The builder queries Europe PMC and can select different controls. These commands overwrite local artifacts and the runner calls a model API.
 
 ```bash
 python src/build_benchmark10.py

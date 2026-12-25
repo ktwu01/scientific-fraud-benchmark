@@ -135,7 +135,7 @@ def main() -> None:
             **row,
         })
 
-    # Deterministic shuffle prevents class/order shortcuts while keeping rebuilds reproducible.
+    # The public seed makes the order reproducible given the same two input blocks.
     random.Random(20261217).shuffle(cases)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with (OUT_DIR / "cases.jsonl").open("w", encoding="utf-8") as handle:
